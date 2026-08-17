@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">MealMate</string>
+
+    <string name="welcome_title">Plan smarter.<br />Eat better.</string>
+    <string name="welcome_subtitle">Your meals, your week, your way.</string>
+
+
+    <string name="sign_in">Sign In</string>
+    <string name="sign_up">Create Account</string>
+
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="name">Full Name</string>
+
+
+    <string name="email_hint">Enter your email</string>
+    <string name="password_hint">Enter your password</string>
+    <string name="name_hint">Enter your full name</string>
+
+
+</resources>
