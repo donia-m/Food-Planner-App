@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "416492479512",
+    "project_id": "mealmate-1dbf0",
+    "storage_bucket": "mealmate-1dbf0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:416492479512:android:a2d9e7996cf36a7b7d0f6d",
+        "android_client_info": {
+          "package_name": "com.example.mealmate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYE_O_pO19Ywr9os3F3H1hADZ5OggqDjQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
