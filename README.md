@@ -131,9 +131,9 @@ The application uses different storage mechanisms for different purposes:
 ##  Team Members
 
 * Donia Mohamed Abdelaziz Mahmoud Mohamed 
-* [Team Member 2]
-* [Team Member 3]
-* [Team Member 4]
+* Hana Samy
+* Ahmed Fouad
+* Khaled Badr
 
 ##  Project Delivery
 
