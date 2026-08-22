@@ -7,7 +7,6 @@ object UserRepository {
     private val db =
         FirebaseFirestore.getInstance()
 
-
     fun saveLoginInfo(
         uid: String,
         name: String,
@@ -18,30 +17,22 @@ object UserRepository {
 
         val userData =
             hashMapOf(
-
                 "uid" to uid,
-
                 "name" to name,
-
                 "email" to email,
-
                 "provider" to provider
             )
-
 
         db.collection("users")
             .document(uid)
             .set(userData)
             .addOnSuccessListener {
-
                 onSuccess()
             }
             .addOnFailureListener {
-
                 onSuccess()
             }
     }
-
 
     fun getUserData(
         uid: String,
@@ -57,7 +48,8 @@ object UserRepository {
                 if (document.exists()) {
 
                     onSuccess(
-                        document.data ?: emptyMap()
+                        document.data
+                            ?: emptyMap()
                     )
 
                 } else {

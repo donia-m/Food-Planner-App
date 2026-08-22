@@ -12,6 +12,7 @@ import com.google.firebase.auth.FirebaseAuth
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
+    private lateinit var sessionManager: SessionManager
 
     private lateinit var edtEmail: EditText
     private lateinit var edtPassword: EditText
@@ -28,6 +29,8 @@ class LoginActivity : AppCompatActivity() {
 
         auth = FirebaseAuth.getInstance()
 
+        sessionManager = SessionManager(this)
+
         edtEmail = findViewById(R.id.edtEmail)
         edtPassword = findViewById(R.id.edtPassword)
 
@@ -41,10 +44,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         btnGuest.setOnClickListener {
-            val intent = Intent(this, HomeActivity::class.java)
-            intent.putExtra("IS_GUEST", true)
-            startActivity(intent)
-            finish()
+            continueAsGuest()
         }
 
         txtGoSignup.setOnClickListener {
@@ -64,14 +64,18 @@ class LoginActivity : AppCompatActivity() {
         val password = edtPassword.text.toString()
 
         if (email.isEmpty()) {
+
             edtEmail.error = "Enter your email"
             return
         }
 
         if (password.isEmpty()) {
+
             edtPassword.error = "Enter your password"
             return
         }
+
+        btnLogin.isEnabled = false
 
         auth.signInWithEmailAndPassword(
             email,
@@ -80,38 +84,98 @@ class LoginActivity : AppCompatActivity() {
 
             if (task.isSuccessful) {
 
-                goToSuccess()
+                val user = auth.currentUser
+
+                if (user != null) {
+
+                    loadUserDataAndSaveSession(user.uid)
+                }
 
             } else {
 
+                btnLogin.isEnabled = true
+
                 Toast.makeText(
                     this,
-                    task.exception?.message ?: "Login failed",
+                    task.exception?.message
+                        ?: "Login failed",
                     Toast.LENGTH_LONG
                 ).show()
             }
         }
     }
 
+    private fun loadUserDataAndSaveSession(uid: String) {
+
+        UserRepository.getUserData(
+            uid = uid,
+
+            onSuccess = { userData ->
+
+                val name =
+                    userData["name"] as? String
+                        ?: auth.currentUser?.displayName
+                        ?: ""
+
+                val email =
+                    userData["email"] as? String
+                        ?: auth.currentUser?.email
+                        ?: ""
+
+                sessionManager.saveLoginSession(
+                    uid = uid,
+                    email = email,
+                    name = name
+                )
+
+                Toast.makeText(
+                    this,
+                    "Login successful",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                goToSuccess()
+            },
+
+            onError = {
+
+                val user = auth.currentUser
+
+                if (user != null) {
+
+                    sessionManager.saveLoginSession(
+                        uid = user.uid,
+                        email = user.email ?: "",
+                        name = user.displayName ?: ""
+                    )
+                }
+
+                Toast.makeText(
+                    this,
+                    "Login successful",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                goToSuccess()
+            }
+        )
+    }
+
     private fun continueAsGuest() {
 
-        auth.signInAnonymously()
-            .addOnCompleteListener(this) { task ->
+        val intent = Intent(
+            this,
+            HomeActivity::class.java
+        )
 
-                if (task.isSuccessful) {
+        intent.putExtra(
+            "IS_GUEST",
+            true
+        )
 
-                    goToSuccess()
+        startActivity(intent)
 
-                } else {
-
-                    Toast.makeText(
-                        this,
-                        task.exception?.message
-                            ?: "Guest login failed",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            }
+        finish()
     }
 
     private fun goToSuccess() {
@@ -121,11 +185,14 @@ class LoginActivity : AppCompatActivity() {
             SuccessActivity::class.java
         )
 
+        intent.flags =
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+
         startActivity(intent)
 
         finish()
     }
 }
-
 
 
