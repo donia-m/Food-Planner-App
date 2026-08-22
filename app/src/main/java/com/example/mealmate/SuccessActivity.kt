@@ -1,5 +1,6 @@
 package com.example.mealmate
 
+import android.animation.Animator
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
@@ -12,33 +13,54 @@ class SuccessActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContentView(R.layout.activity_success)
+        setContentView(
+            R.layout.activity_success
+        )
 
-        animationView = findViewById(R.id.successAnimation)
+        animationView =
+            findViewById(R.id.successAnimation)
 
         animationView.addAnimatorListener(
-            object : android.animation.Animator.AnimatorListener {
+            object : Animator.AnimatorListener {
 
-                override fun onAnimationStart(animation: android.animation.Animator) {
+                override fun onAnimationStart(
+                    animation: Animator
+                ) {
                 }
 
-                override fun onAnimationEnd(animation: android.animation.Animator) {
+                override fun onAnimationEnd(
+                    animation: Animator
+                ) {
 
-                    val intent = Intent(
-                        this@SuccessActivity,
-                        HomeActivity::class.java
-                    )
-
-                    startActivity(intent)
-                    finish()
+                    openHome()
                 }
 
-                override fun onAnimationCancel(animation: android.animation.Animator) {
+                override fun onAnimationCancel(
+                    animation: Animator
+                ) {
                 }
 
-                override fun onAnimationRepeat(animation: android.animation.Animator) {
+                override fun onAnimationRepeat(
+                    animation: Animator
+                ) {
                 }
             }
         )
+    }
+
+    private fun openHome() {
+
+        val intent = Intent(
+            this,
+            HomeActivity::class.java
+        )
+
+        intent.flags =
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+        startActivity(intent)
+
+        finish()
     }
 }

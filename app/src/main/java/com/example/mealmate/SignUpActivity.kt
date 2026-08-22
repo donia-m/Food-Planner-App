@@ -13,6 +13,7 @@ import com.google.firebase.auth.UserProfileChangeRequest
 class SignUpActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
+    private lateinit var sessionManager: SessionManager
 
     private lateinit var edtName: EditText
     private lateinit var edtEmail: EditText
@@ -27,6 +28,8 @@ class SignUpActivity : AppCompatActivity() {
         setContentView(R.layout.activity_signup)
 
         auth = FirebaseAuth.getInstance()
+
+        sessionManager = SessionManager(this)
 
         edtName = findViewById(R.id.edtName)
         edtEmail = findViewById(R.id.edtEmail)
@@ -54,9 +57,14 @@ class SignUpActivity : AppCompatActivity() {
 
     private fun createAccount() {
 
-        val name = edtName.text.toString().trim()
-        val email = edtEmail.text.toString().trim()
-        val password = edtPassword.text.toString()
+        val name =
+            edtName.text.toString().trim()
+
+        val email =
+            edtEmail.text.toString().trim()
+
+        val password =
+            edtPassword.text.toString()
 
         if (name.isEmpty()) {
 
@@ -72,7 +80,9 @@ class SignUpActivity : AppCompatActivity() {
 
         if (password.length < 6) {
 
-            edtPassword.error = "Password must be at least 6 characters"
+            edtPassword.error =
+                "Password must be at least 6 characters"
+
             return
         }
 
@@ -87,38 +97,49 @@ class SignUpActivity : AppCompatActivity() {
 
                 val user = auth.currentUser
 
-                if (user != null) {
+                if (user == null) {
 
-                    val profileUpdates =
-                        UserProfileChangeRequest.Builder()
-                            .setDisplayName(name)
-                            .build()
+                    btnSignup.isEnabled = true
 
-                    user.updateProfile(profileUpdates)
-                        .addOnCompleteListener {
+                    Toast.makeText(
+                        this,
+                        "Account creation failed",
+                        Toast.LENGTH_LONG
+                    ).show()
 
-                            UserRepository.saveLoginInfo(
-                                user.uid,
-                                name,
-                                email,
-                                "email"
-                            ) {
-
-                                Toast.makeText(
-                                    this,
-                                    "Account created successfully",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-
-                                startActivity(
-                                    Intent(this, SuccessActivity::class.java)
-                                )
-
-                                finish()
-
-                            }
-                        }
+                    return@addOnCompleteListener
                 }
+
+                val profileUpdates =
+                    UserProfileChangeRequest.Builder()
+                        .setDisplayName(name)
+                        .build()
+
+                user.updateProfile(profileUpdates)
+                    .addOnCompleteListener {
+
+                        UserRepository.saveLoginInfo(
+                            uid = user.uid,
+                            name = name,
+                            email = email,
+                            provider = "email"
+                        ) {
+
+                            sessionManager.saveLoginSession(
+                                uid = user.uid,
+                                email = email,
+                                name = name
+                            )
+
+                            Toast.makeText(
+                                this,
+                                "Account created successfully",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            goToSuccess()
+                        }
+                    }
 
             } else {
 
@@ -126,10 +147,27 @@ class SignUpActivity : AppCompatActivity() {
 
                 Toast.makeText(
                     this,
-                    task.exception?.message ?: "Registration failed",
+                    task.exception?.message
+                        ?: "Registration failed",
                     Toast.LENGTH_LONG
                 ).show()
             }
         }
+    }
+
+    private fun goToSuccess() {
+
+        val intent = Intent(
+            this,
+            SuccessActivity::class.java
+        )
+
+        intent.flags =
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+        startActivity(intent)
+
+        finish()
     }
 }
