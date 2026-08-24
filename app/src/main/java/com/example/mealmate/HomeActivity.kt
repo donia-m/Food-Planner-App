@@ -102,7 +102,7 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
             adapter.notifyDataSetChanged()
         }
     }
-
+    // Displays the list of countries fetched from TheMealDB API
     override fun showCountries(countries: MutableList<Country>?) {
         countries?.let {
             val adapter = CountryAdapter(this, it) { country ->
