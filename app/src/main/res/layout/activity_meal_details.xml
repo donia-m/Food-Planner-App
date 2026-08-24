@@ -1,5 +1,7 @@
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -9,12 +11,15 @@
         android:orientation="vertical"
         android:paddingBottom="24dp">
 
+        <!-- Meal Image -->
         <ImageView
             android:id="@+id/imgMealDetail"
             android:layout_width="match_parent"
             android:layout_height="240dp"
-            android:scaleType="centerCrop" />
+            android:scaleType="centerCrop"
+            android:contentDescription="Meal Image" />
 
+        <!-- Meal Name -->
         <TextView
             android:id="@+id/txtMealNameDetail"
             android:layout_width="wrap_content"
@@ -24,6 +29,7 @@
             android:textSize="22sp"
             android:textStyle="bold" />
 
+        <!-- Category and Area -->
         <TextView
             android:id="@+id/txtMealCategoryArea"
             android:layout_width="wrap_content"
@@ -33,11 +39,45 @@
             android:textColor="@color/mint"
             android:textSize="14sp" />
 
+        <!-- Favorites and Plan Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnFavorite"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_weight="1"
+                android:text="♥ Add to Favorites"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/navy" />
+
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/btnAddToPlan"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_weight="1"
+                android:text="Add to Plan"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/mint" />
+
+        </LinearLayout>
+
+        <!-- Ingredients -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="25dp"
             android:text="Ingredients"
             android:textColor="@color/navy"
             android:textSize="18sp"
@@ -51,6 +91,7 @@
             android:lineSpacingExtra="4dp"
             android:textSize="15sp" />
 
+        <!-- Instructions -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -69,4 +110,5 @@
             android:textSize="15sp" />
 
     </LinearLayout>
+
 </androidx.core.widget.NestedScrollView>

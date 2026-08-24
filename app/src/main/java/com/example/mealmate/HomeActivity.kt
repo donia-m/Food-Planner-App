@@ -18,6 +18,7 @@ import com.example.mealmate.home.HomePresenter
 import com.example.mealmate.model.Category
 import com.example.mealmate.model.Country
 import com.example.mealmate.model.Meal
+import com.example.mealmate.ui.favorites.FavoritesActivity
 import com.google.firebase.auth.FirebaseAuth
 
 class HomeActivity : AppCompatActivity(), HomeContract.View {
@@ -31,6 +32,10 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
 
     private lateinit var btnSignOut: Button
     private lateinit var btnViewRecipe: Button
+
+    // New buttons
+    private lateinit var btnFavorites: Button
+    private lateinit var btnWeeklyPlan: Button
 
     private lateinit var rvCategories: RecyclerView
     private lateinit var rvCountries: RecyclerView
@@ -57,6 +62,10 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
         btnSignOut = findViewById(R.id.btnSignOut)
         btnViewRecipe = findViewById(R.id.btnViewRecipe)
 
+        // Bind new buttons
+        btnFavorites = findViewById(R.id.btnFavorites)
+        btnWeeklyPlan = findViewById(R.id.btnWeeklyPlan)
+
         rvCategories = findViewById(R.id.rvCategories)
         rvCountries = findViewById(R.id.rvCountries)
 
@@ -78,9 +87,35 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
         btnSignOut.setOnClickListener {
             signOut()
         }
+
+        // Favorites
+        btnFavorites.setOnClickListener {
+
+            if (isGuest) {
+
+                Toast.makeText(
+                    this,
+                    "Please login to use Favorites",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+            } else {
+
+                val intent = Intent(
+                    this,
+                    FavoritesActivity::class.java
+                )
+
+                startActivity(intent)
+            }
+        }
+
+        // Weekly Plan
+
     }
 
     override fun showMealOfDay(meal: Meal?) {
+
         meal?.let {
 
             txtMealName.text = it.strMeal ?: ""
@@ -89,6 +124,7 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
             val area = it.strArea ?: ""
 
             txtMealDescription.text = when {
+
                 category.isNotEmpty() && area.isNotEmpty() ->
                     "$category | $area"
 
@@ -103,17 +139,26 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
                 .load(it.strMealThumb)
                 .into(imgMeal)
 
+            // Open Meal Details
             btnViewRecipe.setOnClickListener {
-                Toast.makeText(
+
+                val intent = Intent(
                     this,
-                    "Opening ${meal.strMeal}",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    MealDetailsActivity::class.java
+                )
+
+                intent.putExtra(
+                    "EXTRA_MEAL_ID",
+                    meal.idMeal
+                )
+
+                startActivity(intent)
             }
         }
     }
 
     override fun showCategories(categories: MutableList<Category>?) {
+
         categories?.let {
 
             val adapter = CategoryAdapter(this, it) { category ->
@@ -137,6 +182,7 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
     }
 
     override fun showCountries(countries: MutableList<Country>?) {
+
         countries?.let {
 
             val adapter = CountryAdapter(this, it) { country ->
@@ -159,6 +205,7 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
     }
 
     override fun showError(errorMsg: String?) {
+
         Toast.makeText(
             this,
             errorMsg ?: "An error occurred",

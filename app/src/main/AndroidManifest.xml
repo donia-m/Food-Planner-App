@@ -56,6 +56,11 @@
             android:name=".CountryMealsActivity"
             android:exported="false" />
 
+
+        <activity
+            android:name=".ui.favorites.FavoritesActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
